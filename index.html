@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מדיה קיט | רשת 13</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0B1150;font-family:Heebo,system-ui,sans-serif;color:#fff}
+.box{width:min(92vw,400px);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:36px 30px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+h1{font-size:28px;font-weight:900;margin:0 0 6px} p{color:#C9D8F5;margin:0 0 22px;font-size:15px}
+input{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:13px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:#fff;text-align:center;outline:none}
+input:focus{border-color:#19E6CC}
+button{margin-top:14px;width:100%;font:inherit;font-weight:900;font-size:17px;padding:13px;border:0;border-radius:999px;background:#FF1B7A;color:#fff;cursor:pointer}
+button:disabled{opacity:.6} .err{color:#FF6FA8;font-size:14px;min-height:20px;margin-top:10px}
+.tag{font-size:12px;letter-spacing:1px;color:#19E6CC;font-weight:700;margin-bottom:10px}
+</style></head><body>
+<form class="box" id="f">
+<div class="tag">רשת 13 | דיגיטל</div>
+<h1>מדיה קיט</h1><p>הזינו את הסיסמה שקיבלתם כדי לצפות</p>
+<input id="pw" type="password" placeholder="סיסמה" autocomplete="off" autofocus>
+<button id="b">כניסה</button><div class="err" id="e"></div>
+</form>
+<script>
+const M={"salt": "BGC64wknYPigi5Mbw0gPkw==", "iv": "8UfP9H7AXbZO6L06"};
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let payload=null;
+const load=async()=>{ if(!payload){ const r=await fetch('payload.bin'); payload=await r.arrayBuffer(); } return payload; };
+load().catch(()=>{});
+document.getElementById('f').addEventListener('submit',async ev=>{
+  ev.preventDefault(); const e=document.getElementById('e'),b=document.getElementById('b');
+  e.textContent=''; b.disabled=true; b.textContent='טוען...';
+  try{
+    const pw=document.getElementById('pw').value;
+    const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(M.salt),iterations:200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+    const data=await load();
+    const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(M.iv)},key,data);
+    const html=new TextDecoder().decode(pt);
+    document.open(); document.write(html); document.close();
+  }catch(err){ e.textContent='סיסמה שגויה, נסו שוב'; b.disabled=false; b.textContent='כניסה'; }
+});
+</script></body></html>
