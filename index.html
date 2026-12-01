@@ -19,7 +19,7 @@ button:disabled{opacity:.6} .err{color:#FF6FA8;font-size:14px;min-height:20px;ma
 <button id="b">כניסה</button><div class="err" id="e"></div>
 </form>
 <script>
-const M={"salt": "BGC64wknYPigi5Mbw0gPkw==", "iv": "8UfP9H7AXbZO6L06"};
+const M={"salt": "jy9QJPyak5E/Yh0LJkI7NQ==", "iv": "rd7Wzvjo0QclIvAU"};
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 let payload=null;
 const load=async()=>{ if(!payload){ const r=await fetch('payload.bin'); payload=await r.arrayBuffer(); } return payload; };
