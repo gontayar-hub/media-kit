@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>מדיה קיט | רשת 13</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -22,19 +22,19 @@ button:disabled{opacity:.6} .err{color:#FF6FA8;font-size:14px;min-height:20px;ma
 const M={"salt": "Hwu7alRcn03caXEgLs5nRQ==", "iv": "+XEBOiAq3UOUZDy4"};
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 let payload=null;
-const load=async()=>{ if(!payload){ const r=await fetch('payload.bin'); payload=await r.arrayBuffer(); } return payload; };
+const load=async()=>{ if(!payload){ const r=await fetch('payload-fdbf3a162a.bin',{cache:'no-store'}); if(!r.ok) throw new Error('net'); payload=await r.arrayBuffer(); } return payload; };
 load().catch(()=>{});
 document.getElementById('f').addEventListener('submit',async ev=>{
   ev.preventDefault(); const e=document.getElementById('e'),b=document.getElementById('b');
   e.textContent=''; b.disabled=true; b.textContent='טוען...';
   try{
-    const pw=document.getElementById('pw').value;
+    const pw=document.getElementById('pw').value.trim();
     const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
     const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(M.salt),iterations:200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
-    const data=await load();
+    let data; try{ data=await load(); }catch(x){ throw new Error('net'); }
     const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(M.iv)},key,data);
     const html=new TextDecoder().decode(pt);
     document.open(); document.write(html); document.close();
-  }catch(err){ e.textContent='סיסמה שגויה, נסו שוב'; b.disabled=false; b.textContent='כניסה'; }
+  }catch(err){ e.textContent=(err&&err.message==='net')?'בעיית טעינה, רעננו את הדף ונסו שוב':'סיסמה שגויה, נסו שוב'; b.disabled=false; b.textContent='כניסה'; }
 });
 </script></body></html>
