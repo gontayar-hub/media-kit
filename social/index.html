@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מדיה קיט | מהלכי שיתוף פעולה | רשת 13</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#121A74; --navy2:#2B3797; --deep:#0B1150;
+    --pink:#FF1B7A; --teal:#19E6CC; --yellow:#FFC914;
+    --ice:#F2FBFF; --sky:#8ACDFF;
+    --card:rgba(255,255,255,.07); --stroke:rgba(255,255,255,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Heebo',system-ui,-apple-system,Segoe UI,Arial,sans-serif;
+    color:#fff;background:var(--deep);
+    min-height:100vh;line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+  }
+  .bg{
+    position:fixed;inset:0;z-index:-1;
+    background:url('../assets/bg.jpg') center/cover no-repeat;
+  }
+  .bg::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(11,17,80,.55) 0%,rgba(11,17,80,.82) 40%,rgba(11,17,80,.92) 100%)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+  /* top bar */
+  .top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:14px;color:var(--sky)}
+  .top b{color:#fff;font-weight:900;letter-spacing:.3px}
+  .top .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pink);margin:0 8px;vertical-align:middle}
+
+  /* hero */
+  .hero{padding:48px 0 28px;text-align:center}
+  .hero h1{font-size:clamp(36px,6vw,64px);font-weight:900;line-height:1.05;letter-spacing:-.5px}
+  .hero h1 span{color:var(--teal)}
+  .hero p{margin:18px auto 0;max-width:640px;font-size:18px;color:#D9E7FF;font-weight:400}
+  .pill{display:inline-block;margin-top:22px;background:var(--pink);color:#fff;font-weight:700;font-size:16px;padding:9px 26px;border-radius:999px}
+  .nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px}
+  .nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:500;padding:8px 16px;border:1px solid var(--stroke);border-radius:999px;background:rgba(255,255,255,.05);transition:.2s}
+  .nav a:hover{background:var(--navy2);border-color:var(--navy2)}
+
+  /* sections */
+  section{padding:56px 0 20px}
+  .sec-head{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:30px}
+  .sec-head .tag{font-size:13px;font-weight:700;color:var(--teal);letter-spacing:1px;text-transform:uppercase}
+  .sec-head h2{font-size:clamp(28px,4vw,42px);font-weight:900;margin-top:6px}
+  .sec-head .sub{margin-top:10px;background:var(--pink);color:#fff;font-weight:700;font-size:15px;padding:7px 22px;border-radius:999px}
+  .sec-head .lede{margin-top:14px;color:#C9D8F5;font-size:16px;max-width:620px}
+
+  /* package cards */
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .tier{position:relative;border-radius:22px;padding:30px 24px 26px;background:linear-gradient(180deg,rgba(43,55,151,.85),rgba(18,26,116,.9));border:1px solid var(--stroke);box-shadow:0 20px 50px rgba(0,0,0,.35);overflow:hidden}
+  .tier::before{content:"";position:absolute;inset:0;background:url('../assets/bg.jpg') center/cover;opacity:.12;filter:blur(2px)}
+  .tier > *{position:relative}
+  .tier .lvl{display:inline-block;background:var(--pink);font-weight:900;font-size:18px;padding:6px 22px;border-radius:999px;margin-bottom:16px}
+  .tier .combo{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.1);border:1px solid var(--stroke);border-radius:14px;padding:10px 14px;font-weight:700;font-size:15px}
+  .icons{display:flex;gap:6px}
+  .ic{width:34px;height:34px;border-radius:50%;background:var(--navy);border:2px solid var(--pink);display:grid;place-items:center;flex:none}
+  .ic svg{width:17px;height:17px}
+  .tier ul{list-style:none;margin-top:20px;display:grid;gap:10px}
+  .tier li{position:relative;padding-right:20px;font-size:15.5px;color:#EAF1FF}
+  .tier li::before{content:"";position:absolute;right:0;top:9px;width:9px;height:9px;border-radius:50%;background:var(--teal)}
+  .tier.hl{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal),0 24px 60px rgba(0,0,0,.4)}
+
+  /* video gallery */
+  .gallery{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));justify-items:center}
+  .gallery.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .gallery.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .case{width:100%;max-width:300px}
+  .case .brand{display:block;text-align:center;background:var(--pink);color:#fff;font-weight:900;font-size:15px;padding:7px 12px;border-radius:999px;margin:0 auto 12px;max-width:94%;box-shadow:0 8px 20px rgba(255,27,122,.35)}
+  .frame{position:relative;border-radius:22px;background:rgba(255,255,255,.08);border:1px solid var(--stroke);padding:8px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+  .frame video,.frame img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:#000}
+  .frame img.wide{aspect-ratio:16/9}
+  .play{position:absolute;inset:8px;border-radius:16px;display:grid;place-items:center;cursor:pointer;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.45));transition:opacity .25s}
+  .play .btn{width:64px;height:64px;border-radius:50%;background:var(--pink);display:grid;place-items:center;box-shadow:0 10px 30px rgba(255,27,122,.5);transition:transform .2s}
+  .play:hover .btn{transform:scale(1.08)}
+  .play .btn svg{width:26px;height:26px;margin-right:-3px}
+  .frame.playing .play{opacity:0;pointer-events:none}
+  .case .desc{margin-top:12px;font-size:14.5px;color:#D9E7FF;text-align:center;padding:0 6px;min-height:3em}
+
+
+  .dl{display:inline-flex;align-items:center;gap:7px;margin:10px auto 0;color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;padding:7px 16px;border:1px solid var(--stroke);border-radius:999px;background:rgba(255,255,255,.06);transition:.2s}
+  .dl:hover{background:var(--teal);color:var(--deep);border-color:var(--teal)}
+  .dl svg{width:15px;height:15px}
+  .dlwrap{text-align:center}
+  /* footer / contact */
+  footer{margin-top:60px;padding:46px 0 60px;border-top:1px solid var(--stroke);text-align:center}
+  footer h3{font-size:26px;font-weight:900}
+  footer p{color:#C9D8F5;margin-top:8px;font-size:16px}
+  footer .mail{display:inline-block;margin-top:18px;background:var(--teal);color:var(--deep);font-weight:900;font-size:17px;padding:11px 28px;border-radius:999px;text-decoration:none}
+  footer .fine{margin-top:26px;font-size:12px;color:#8FA3D1}
+
+  @media (max-width:900px){
+    .tiers{grid-template-columns:1fr}
+    .gallery.three,.gallery.five{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .case{max-width:none}
+  }
+  @media (max-width:520px){
+    .gallery.three,.gallery.five{grid-template-columns:1fr}
+    .case{max-width:320px}
+    .top{font-size:12px}
+  }
+
+  /* carousel */
+  .car{position:relative;max-width:1000px;margin:0 auto}
+  .car-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 6px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .car-track::-webkit-scrollbar{display:none}
+  .cs{flex:0 0 min(300px,72vw);scroll-snap-align:center;border-radius:22px;background:rgba(255,255,255,.08);border:1px solid var(--stroke);padding:8px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+  .cs img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;background:#000}
+  .car-btn{position:absolute;top:50%;transform:translateY(-60%);width:48px;height:48px;border-radius:50%;border:0;background:var(--pink);color:#fff;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 10px 30px rgba(255,27,122,.5);z-index:2}
+  .car-btn.prev{right:-18px}.car-btn.next{left:-18px}
+  .car-dots{display:flex;justify-content:center;gap:8px;margin-top:4px}
+  .car-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);transition:.2s}
+  .car-dots i.on{background:var(--teal);width:22px;border-radius:99px}
+  @media (max-width:900px){.car-btn.prev{right:4px}.car-btn.next{left:4px}}
+</style>
+</head>
+<body>
+<style>.mknav{position:sticky;top:0;z-index:50;background:rgba(11,17,80,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.14);font-family:Heebo,system-ui,sans-serif}.mknav .in{max-width:1180px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:10px}.mknav a{color:#fff;text-decoration:none;font-weight:700;font-size:14px}.mknav .home{color:#8ACDFF}.mknav .sw{display:flex;gap:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px}.mknav .sw a{padding:6px 14px;border-radius:999px}.mknav .sw a.on{background:#FF1B7A}@media(max-width:520px){.mknav .in{padding:8px 12px}.mknav a{font-size:13px}.mknav .sw a{padding:6px 10px}}</style>
+<nav class="mknav"><div class="in"><a class="home" href="../index.html">→ מסך הבית</a><div class="sw"><a href="../social/index.html" class="on">סושיאל</a><a href="../digital/index.html">דיגיטל ו-VOD</a></div></div></nav>
+<div class="bg" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header class="top">
+    <div><b>רשת 13</b><span class="dot"></span>דיגיטל, סושיאל וסטרימינג</div>
+    <div>מדיה קיט | מהלכי שיתוף פעולה</div>
+  </header>
+
+  <section class="hero" id="top" style="padding-top:36px">
+    <h1>שלוש דרכים <span>להתחיל</span></h1>
+    <p>מהלכי שיתוף פעולה ממותגים בתוך התכנים הכי נצפים בישראל: במסך, בסטרימינג ובסושיאל. בחרו את רמת הנוכחות, ואנחנו נבנה את הפיצוח.</p>
+    <span class="pill">מהלכי שיתוף פעולה</span>
+    <nav class="nav">
+      <a href="#tiers">המסלולים</a>
+      <a href="#basis">מהלך בסיס</a>
+      <a href="#extended">מהלך מורחב</a>
+      <a href="#full">מהלך 360</a>
+      <a href="#reels">ריל מסחרי</a>
+      <a href="#carousel">קרוסלה מסחרית</a>
+      <a href="#contact">יצירת קשר</a>
+    </nav>
+  </section>
+
+  <!-- ===== TIERS ===== -->
+  <section id="tiers">
+    <div class="sec-head">
+      <div class="tag">המסלולים</div>
+      <h2>איזה מהלך מתאים לכם?</h2>
+    </div>
+    <div class="tiers">
+
+      <article class="tier">
+        <span class="lvl">בסיס</span>
+        <div class="combo">
+          <span>סושיאל בלבד</span>
+          <span class="icons">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="#19E6CC"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.6 4.9 6 4.3c2-.3 3.8.6 6 3 2.2-2.4 4-3.3 6-3 3.4.6 5.1 4.1 3.6 7.5C19.5 16.4 12 21 12 21z"/></svg></span>
+          </span>
+        </div>
+        <ul>
+          <li>סיקורים ומאחורי הקלעים</li>
+          <li>פעילות משפיענים</li>
+          <li>פעילות גולשים</li>
+          <li>השתלטות על סטוריז</li>
+          <li>תוכן שחי רק במרחב הסושיאלי</li>
+        </ul>
+      </article>
+
+      <article class="tier">
+        <span class="lvl">מורחב</span>
+        <div class="combo">
+          <span>סטרימינג + סושיאל</span>
+          <span class="icons">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="#FFC914"><path d="M7 4.5v15l12-7.5z"/></svg></span>
+            <span class="ic"><svg viewBox="0 0 24 24" fill="#19E6CC"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.6 4.9 6 4.3c2-.3 3.8.6 6 3 2.2-2.4 4-3.3 6-3 3.4.6 5.1 4.1 3.6 7.5C19.5 16.4 12 21 12 21z"/></svg></span>
+          </span>
+        </div>
+        <ul>
+          <li>כניסה לתוך תוכן קיים, כמו פינה או תוכן ייעודי למותג</li>
+          <li>מהלך אחד שמופץ בכמה פלטפורמות</li>
+          <li>תוכן שחי בסושיאל, ב-SMART, באתר ובסטרימינג</li>
+          <li>החוזקה שלנו כברודקאסטר היא ההפצה הרחבה</li>
+        </ul>
+      </article>
+
+      <article class="tier hl">
+        <span class="lvl">360</span>
+        <div class="combo">
+          <span>מסך + סטרימינג + סושיאל</span>
+          <span class="icons">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#FF1B7A" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 20h8"/></svg></span>
+            <span class="ic"><svg viewBox="0 0 24 24" fill="#FFC914"><path d="M7 4.5v15l12-7.5z"/></svg></span>
+            <span class="ic"><svg viewBox="0 0 24 24" fill="#19E6CC"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.6 4.9 6 4.3c2-.3 3.8.6 6 3 2.2-2.4 4-3.3 6-3 3.4.6 5.1 4.1 3.6 7.5C19.5 16.4 12 21 12 21z"/></svg></span>
+          </span>
+        </div>
+        <ul>
+          <li>נוכחות במסך</li>
+          <li>נוכחות בסטרימינג</li>
+          <li>נוכחות בסושיאל</li>
+          <li>פיצוח תואם ומשולב לכל הפלטפורמות</li>
+          <li>מהלך אחד משולב בכל נקודות המגע</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===== BASIS ===== -->
+  <section id="basis">
+    <div class="sec-head">
+      <div class="tag">דוגמאות</div>
+      <h2>מהלך בסיס</h2>
+      <span class="sub">סושיאל בלבד</span>
+    </div>
+    <div class="gallery three">
+      <div class="case">
+        <span class="brand">בריטה X אהבה חדשה</span>
+        <div class="frame">
+          <video playsinline preload="none" data-poster="media/m-5346085373.jpg" src="media/m-fbb8f2992c.mp4"></video>
+          <div class="play"><div class="btn"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l12-7.5z"/></svg></div></div>
+        </div>
+          <div class="dlwrap"><a class="dl" href="#" title="הורדת הסרטון"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>הורדת הסרטון</a></div>
+        <p class="desc">דניאלה מאהבה חדשה השתלטה על עמוד האינסטגרם ונשאלה על ידי העוקבים "מה עובר סינון ומה לא" בעולמות הדייטים</p>
+      </div>
+      <div class="case">
+        <span class="brand">דיסקונט X האח הגדול</span>
+        <div class="frame">
+          <video playsinline preload="none" data-poster="media/m-399404bc6f.jpg" src="media/m-0af0b35a06.mp4"></video>
+          <div class="play"><div class="btn"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l12-7.5z"/></svg></div></div>
+        </div>
+          <div class="dlwrap"><a class="dl" href="#" title="הורדת הסרטון"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>הורדת הסרטון</a></div>
+        <p class="desc">דיסקונט משיקים את הארנק הירוק בפעילות סושיאל למודחי האח הגדול, בה הם עונים על שאלות וזוכים בכסף המצטבר</p>
+      </div>
+      <div class="case">
+        <span class="brand">קניון הזהב X כלוב הזהב</span>
+        <div class="frame">
+          <video playsinline preload="none" data-poster="media/m-e1fe0ca995.jpg" src="media/m-e51151c714.mp4"></video>
+          <div class="play"><div class="btn"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l12-7.5z"/></svg></div></div>
+        </div>
+          <div class="dlwrap"><a class="dl" href="#" title="הורדת הסרטון"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>הורדת הסרטון</a></div>
+        <p class="desc">השקת הקומה החדשה בקניון הזהב</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXTENDED ===== -->
+  <section id="extended">
+    <div class="sec-head">
+      <div class="tag">דוגמאות</div>
+      <h2>מהלך מורחב</h2>
+      <span class="sub">סטרימינג + סושיאל</span>
+    </div>
+    <div class="gallery three">
+      <div class="case">
+        <span class="brand">טרמינל X אהבה חדשה</span>
+        <div class="frame">
+          <video playsinline preload="none" data-poster="media/m-a24c7ab3ec.jpg" src="media/m-fca02b55bf.mp4"></video>
+          <div class="play"><div class="btn"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l12-7.5z"/></svg></div></div>
+        </div>
+          <div class="dlwrap"><a class="dl" href="#" title="הורדת הסרטון"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>הורדת הסרטון</a></div>
+        <p class="desc">המתמודדים מגיעים ללבוש לוקים ומדברים על העונה</p>
+      </div>
+      <div class="case">
+        <span class="brand">שיאומי X דה וויס</span>
+        <div class="frame">
+          <video playsinline preload="none" data-poster="media/m-1416a9e22b.jpg" src="media/m-bf9ba470d3.mp4"></video>
+          <div class="play"><div class="btn"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l12-7.5z"/></svg></div></div>
+        </div>
+          <div class="dlwrap"><a class="dl" href="#" title="הורדת הסרטון"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>הורדת הסרטון</a></div>
+        <p class="desc">צולם במצלמת שיאומי כל הדרך אל הגמר. עלה באתר ובאינסטגרם של דה וויס ורשת 13</p>
+      </div>
+      <div class="case">
+        <span class="brand">פרסיל X זוג מנצח</span>
+        <div class="frame">
+          <video playsinline preload="none" data-poster="media/m-60bf01affb.jpg" src="media/m-bf73b1a7d1.mp4"></video>
+          <div class="play"><div class="btn"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l12-7.5z"/></svg></div></div>
+        </div>
+          <div class="dlwrap"><a class="dl" href="#" title="הורדת הסרטון"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>הורדת הסרטון</a></div>
+        <p class="desc">ראיון עם הבוחשת, הפינה בחסות פרסיל</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 360 ===== -->
+  <section id="full">
+    <div class="sec-head">
+      <div class="tag">דוגמאות</div>
+      <h2>מהלך 360</h2>
+      <span class="sub">מסך + סטרימינג + סושיאל</span>
+    </div>
+    <div class="gallery three">
+      <div class="case">
+        <span class="brand">סופר פארם X אהבה חדשה</span>
+        <div class="frame">
+          <video playsinline preload="none" data-poster="media/m-853fa24e12.jpg" src="media/m-aa71071186.mp4"></video>
+          <div class="play"><div class="btn"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l12-7.5z"/></svg></div></div>
+        </div>
+          <div class="dlwrap"><a class="dl" href="#" title="הורדת הסרטון"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>הורדת הסרטון</a></div>
+        <p class="desc">סופר פארם לקחו חסות על כל פרקי הדיגיטל ועוד שת"פ עם נדיר אליהו, לתוכן 360 עטוף מכל הפלטפורמות</p>
+      </div>
+      <div class="case">
+        <span class="brand">טרמינל X THE VOICE</span>
+        <div class="frame">
+          <img loading="lazy" decoding="async" src="media/m-77cde12499.jpg" alt="טרמינל X THE VOICE">
+        </div>
+        <p class="desc">סיכום כלל הפעילות של טרמינל X עם THE VOICE</p>
+      </div>
+      <div class="case">
+        <span class="brand">צ'רי X האח הגדול</span>
+        <div class="frame">
+          <img loading="lazy" decoding="async" class="wide" src="media/m-b50afb2201.jpg" alt="צ'רי X האח הגדול" style="aspect-ratio:16/9">
+        </div>
+        <p class="desc">דור עזמי יוצר ומקדם את צ'רי תחת פורמט האח הגדול</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REELS ===== -->
+  <section id="reels">
+    <div class="sec-head">
+      <div class="tag">פורמט</div>
+      <h2>ריל מסחרי</h2>
+      <span class="sub">דוגמאות מהשטח</span>
+      <p class="lede">ריל ממותג בשפה של הפלטפורמה: קצר, טבעי לפיד, ומופץ בעמודי הסושיאל של רשת 13.</p>
+    </div>
+    <div class="gallery five">
+      <div class="case">
+        <span class="brand">כלמוביל</span>
+        <div class="frame">
+          <video playsinline preload="none" data-poster="media/m-8a0500af7f.jpg" src="media/m-2ae1ba52a6.mp4"></video>
+          <div class="play"><div class="btn"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l12-7.5z"/></svg></div></div>
+        </div>
+          <div class="dlwrap"><a class="dl" href="#" title="הורדת הסרטון"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>הורדת הסרטון</a></div>
+      </div>
+      <div class="case">
+        <span class="brand">NESPRESSO</span>
+        <div class="frame">
+          <video playsinline preload="none" data-poster="media/m-7931d98f2c.jpg" src="media/m-bb5eeff498.mp4"></video>
+          <div class="play"><div class="btn"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l12-7.5z"/></svg></div></div>
+        </div>
+          <div class="dlwrap"><a class="dl" href="#" title="הורדת הסרטון"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>הורדת הסרטון</a></div>
+      </div>
+      <div class="case">
+        <span class="brand">WOLT</span>
+        <div class="frame">
+          <video playsinline preload="none" data-poster="media/m-f071d16d19.jpg" src="media/m-044956cea4.mp4"></video>
+          <div class="play"><div class="btn"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l12-7.5z"/></svg></div></div>
+        </div>
+          <div class="dlwrap"><a class="dl" href="#" title="הורדת הסרטון"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>הורדת הסרטון</a></div>
+      </div>
+      <div class="case">
+        <span class="brand">iCar</span>
+        <div class="frame">
+          <video playsinline preload="none" data-poster="media/m-4f8100dc12.jpg" src="media/m-2281f0897e.mp4"></video>
+          <div class="play"><div class="btn"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l12-7.5z"/></svg></div></div>
+        </div>
+          <div class="dlwrap"><a class="dl" href="#" title="הורדת הסרטון"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>הורדת הסרטון</a></div>
+      </div>
+      <div class="case">
+        <span class="brand">FlyAll</span>
+        <div class="frame">
+          <video playsinline preload="none" data-poster="media/m-95b8f6c610.jpg" src="media/m-2397f006fc.mp4"></video>
+          <div class="play"><div class="btn"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l12-7.5z"/></svg></div></div>
+        </div>
+          <div class="dlwrap"><a class="dl" href="#" title="הורדת הסרטון"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>הורדת הסרטון</a></div>
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- ===== CAROUSEL ===== -->
+  <section id="carousel">
+    <div class="sec-head">
+      <div class="tag">פורמט</div>
+      <h2>קרוסלה מסחרית</h2>
+      <span class="sub">דוגמה מהשטח</span>
+      <p class="lede">קרוסלה ממותגת בשפה של האינסטגרם: שקפים לדפדוף, בעיצוב שמותאם לעולם התוכן, ומופצת בעמודי הסושיאל של רשת 13.</p>
+    </div>
+    <div class="car">
+      <button class="car-btn prev" aria-label="הקודם">›</button>
+      <div class="car-track" id="carTrack"><div class="cs"><img src="media/m-97c63faf09.jpg" alt="שקף 1" loading="lazy"></div><div class="cs"><img src="media/m-d952361bb6.jpg" alt="שקף 2" loading="lazy"></div><div class="cs"><img src="media/m-db7d8ad16d.jpg" alt="שקף 3" loading="lazy"></div><div class="cs"><img src="media/m-9de29cf770.jpg" alt="שקף 4" loading="lazy"></div><div class="cs"><img src="media/m-0cb9ea4c6a.jpg" alt="שקף 5" loading="lazy"></div><div class="cs"><img src="media/m-2e3d44b24b.jpg" alt="שקף 6" loading="lazy"></div></div>
+      <button class="car-btn next" aria-label="הבא">‹</button>
+      <div class="car-dots" id="carDots"></div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <h3>בואו נבנה את המהלך הבא שלכם</h3>
+    <p>תוכן ממותג, שיתופי פעולה דיגיטליים ומכירות מדיה | רשת 13</p>
+    <a class="mail" href="mailto:gont@reshet.tv">gont@reshet.tv</a>
+    <p class="fine">הדוגמאות במסמך זה הן מהלכים שעלו בפועל בפלטפורמות רשת 13 ומוצגות לצורך המחשה בלבד.</p>
+  </footer>
+</div>
+
+<script>
+  const frames=[...document.querySelectorAll('.frame')].filter(f=>f.querySelector('video'));
+  const all=frames.map(f=>f.querySelector('video'));
+  function pauseOthers(v){all.forEach(o=>{if(o!==v&&!o.paused)o.pause();});}
+  frames.forEach(f=>{
+    const v=f.querySelector('video'), ov=f.querySelector('.play');
+    const toggle=()=>{ if(v.paused){pauseOthers(v); v.play().catch(()=>{});} else v.pause(); };
+    ov.addEventListener('click',toggle);
+    v.addEventListener('click',toggle);
+    v.addEventListener('play',()=>{f.classList.add('playing'); v.setAttribute('controls','');});
+    v.addEventListener('pause',()=>{f.classList.remove('playing');});
+    v.addEventListener('ended',()=>{f.classList.remove('playing'); v.removeAttribute('controls'); v.currentTime=0;});
+  });
+
+  document.querySelectorAll('.case').forEach((c,i)=>{
+    const a=c.querySelector('.dl'), v=c.querySelector('video'); if(!a||!v) return;
+    const name=(c.querySelector('.brand')?.textContent||('video'+(i+1))).trim().replace(/[\\/:*?"<>|]/g,'-')+'.mp4';
+    a.dataset.h=a.innerHTML;
+    a.addEventListener('click',async ev=>{
+      ev.preventDefault(); a.textContent='מכין...';
+      try{ const blob=await (await fetch(v.getAttribute('src'))).blob();
+        const u=URL.createObjectURL(blob); const l=document.createElement('a'); l.href=u; l.download=name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(()=>URL.revokeObjectURL(u),60000);
+      }catch(e){ window.open(v.getAttribute('src'),'_blank'); }
+      a.innerHTML=a.dataset.h;
+    });
+  });
+
+  (function(){
+    const t=document.getElementById('carTrack'); if(!t) return;
+    const cs=[...t.children], d=document.getElementById('carDots');
+    cs.forEach(()=>d.appendChild(document.createElement('i')));
+    const step=()=>cs[0].getBoundingClientRect().width+18;
+    const upd=()=>{const c=t.getBoundingClientRect(),m=c.left+c.width/2;let b=0,bd=1e9;cs.forEach((e,i)=>{const r=e.getBoundingClientRect(),x=Math.abs(r.left+r.width/2-m);if(x<bd){bd=x;b=i;}});[...d.children].forEach((e,i)=>e.classList.toggle('on',i===b));};
+    t.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+    document.querySelector('.car-btn.next').onclick=()=>t.scrollBy({left:-step(),behavior:'smooth'});
+    document.querySelector('.car-btn.prev').onclick=()=>t.scrollBy({left:step(),behavior:'smooth'});
+    upd();
+  })();
+</script>
+<script>(function(){var v=[].slice.call(document.querySelectorAll('video[data-poster]'));function set(x){if(x.dataset.poster){x.poster=x.dataset.poster;x.removeAttribute('data-poster');}}if(!('IntersectionObserver' in window)){v.forEach(set);return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){set(e.target);io.unobserve(e.target);}});},{rootMargin:'400px'});v.forEach(function(x){io.observe(x);});})();</script>
+</body>
+</html>

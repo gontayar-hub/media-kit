@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מדיה קיט | מוצרי דיגיטל ו-VOD | רשת 13</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#121A74; --navy2:#2B3797; --deep:#0B1150;
+    --pink:#FF1B7A; --teal:#19E6CC; --yellow:#FFC914;
+    --ice:#F2FBFF; --sky:#8ACDFF;
+    --card:rgba(255,255,255,.07); --stroke:rgba(255,255,255,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Heebo',system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#fff;background:var(--deep);min-height:100vh;line-height:1.45;-webkit-font-smoothing:antialiased}
+  .bg{position:fixed;inset:0;z-index:-1;background:url('../assets/bg.jpg') center/cover no-repeat}
+  .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,17,80,.55) 0%,rgba(11,17,80,.82) 40%,rgba(11,17,80,.92) 100%)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 0;font-size:14px;color:var(--sky)}
+  .top b{color:#fff;font-weight:900;letter-spacing:.3px}
+  .top .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pink);margin:0 8px;vertical-align:middle}
+
+  .hero{padding:36px 0 28px;text-align:center}
+  .hero h1{font-size:clamp(36px,6vw,64px);font-weight:900;line-height:1.05;letter-spacing:-.5px}
+  .hero h1 span{color:var(--teal)}
+  .hero p{margin:18px auto 0;max-width:660px;font-size:18px;color:#D9E7FF}
+  .pill{display:inline-block;margin-top:22px;background:var(--pink);color:#fff;font-weight:700;font-size:16px;padding:9px 26px;border-radius:999px}
+  .nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px}
+  .nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:500;padding:8px 16px;border:1px solid var(--stroke);border-radius:999px;background:rgba(255,255,255,.05);transition:.2s}
+  .nav a:hover{background:var(--navy2);border-color:var(--navy2)}
+
+  section{padding:56px 0 20px}
+  .sec-head{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:30px}
+  .sec-head .tag{font-size:13px;font-weight:700;color:var(--teal);letter-spacing:1px}
+  .sec-head h2{font-size:clamp(28px,4vw,42px);font-weight:900;margin-top:6px}
+  .sec-head .sub{margin-top:10px;background:var(--pink);color:#fff;font-weight:700;font-size:15px;padding:7px 22px;border-radius:999px}
+  .sec-head .lede{margin-top:14px;color:#C9D8F5;font-size:16px;max-width:620px}
+
+  /* product cards */
+  .tiers{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}
+  .tier{flex:0 1 calc((100% - 44px)/3);scroll-margin-top:20px;position:relative;border-radius:22px;padding:30px 24px 26px;background:linear-gradient(180deg,rgba(43,55,151,.85),rgba(18,26,116,.9));border:1px solid var(--stroke);box-shadow:0 20px 50px rgba(0,0,0,.35);overflow:hidden;display:flex;flex-direction:column}
+  .tiers.four .tier{flex-basis:calc((100% - 22px)/2)}
+  .tier::before{content:"";position:absolute;inset:0;background:url('../assets/bg.jpg') center/cover;opacity:.12;filter:blur(2px)}
+  .tier > *{position:relative}
+  .tier .lvl{align-self:center;display:inline-block;background:var(--pink);font-weight:900;font-size:20.5px;padding:8px 28px;border-radius:999px;margin-bottom:14px;direction:rtl}
+  .tier .badge{position:absolute;top:12px;left:14px;background:var(--yellow);color:var(--deep);font-weight:900;font-size:12.5px;padding:5px 12px;border-radius:999px}
+  .tier .what{font-size:16px;font-weight:700;color:#fff;margin-bottom:16px;min-height:2.9em}
+  .stat{background:rgba(11,17,80,.55);border:1px solid var(--stroke);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+  .stat b{display:block;font-size:30px;font-weight:900;color:var(--teal);line-height:1.1}
+  .stat span{font-size:14px;color:#C9D8F5}
+  .tier .combo{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.1);border:1px solid var(--stroke);border-radius:14px;padding:10px 14px;font-weight:700;font-size:14.5px}
+  .icons{display:flex;gap:6px;flex:none}
+  .ic{width:34px;height:34px;border-radius:50%;background:var(--navy);border:2px solid var(--pink);display:grid;place-items:center;flex:none}
+  .ic svg{width:17px;height:17px}
+  .tier ul{list-style:none;margin-top:20px;display:grid;gap:10px}
+  .tier li{position:relative;padding-right:20px;font-size:15.5px;color:#EAF1FF}
+  .tier li::before{content:"";position:absolute;right:0;top:9px;width:9px;height:9px;border-radius:50%;background:var(--teal)}
+  .tier.hl{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal),0 24px 60px rgba(0,0,0,.4)}
+  .note{margin:20px auto 0;max-width:640px;background:rgba(25,230,204,.12);border:1px solid var(--teal);border-radius:14px;padding:11px 16px;font-size:15px;color:#EAF1FF}
+  .note b{color:var(--teal);font-weight:900}
+  .tier .stat{text-align:center}
+  .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .opts i{font-style:normal;font-size:13.5px;font-weight:700;padding:5px 12px;border-radius:999px;border:1px solid var(--teal);color:var(--teal)}
+
+  footer{margin-top:60px;padding:46px 0 60px;border-top:1px solid var(--stroke);text-align:center}
+  footer h3{font-size:26px;font-weight:900}
+  footer p{color:#C9D8F5;margin-top:8px;font-size:16px}
+  footer .mail{display:inline-block;margin-top:18px;background:var(--teal);color:var(--deep);font-weight:900;font-size:17px;padding:11px 28px;border-radius:999px;text-decoration:none}
+  footer .fine{margin-top:26px;font-size:12px;color:#8FA3D1}
+
+  @media (max-width:900px){
+    .tier,.tiers.four .tier{flex-basis:calc((100% - 22px)/2)}
+  }
+  @media (max-width:620px){
+    .wrap{padding:0 16px}
+    .tier,.tiers.four .tier{flex-basis:100%}
+    .tier .what{min-height:0}
+    .top{font-size:12px;flex-direction:column;align-items:flex-start;gap:4px}
+    .hero p{font-size:16px}
+  }
+</style>
+</head>
+<body>
+<style>.mknav{position:sticky;top:0;z-index:50;background:rgba(11,17,80,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.14);font-family:Heebo,system-ui,sans-serif}.mknav .in{max-width:1180px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:10px}.mknav a{color:#fff;text-decoration:none;font-weight:700;font-size:14px}.mknav .home{color:#8ACDFF}.mknav .sw{display:flex;gap:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px}.mknav .sw a{padding:6px 14px;border-radius:999px}.mknav .sw a.on{background:#FF1B7A}@media(max-width:520px){.mknav .in{padding:8px 12px}.mknav a{font-size:13px}.mknav .sw a{padding:6px 10px}}</style>
+<nav class="mknav"><div class="in"><a class="home" href="../index.html">→ מסך הבית</a><div class="sw"><a href="../social/index.html">סושיאל</a><a href="../digital/index.html" class="on">דיגיטל ו-VOD</a></div></div></nav>
+<div class="bg" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header class="top">
+    <div><b>רשת 13</b><span class="dot"></span>דיגיטל, אתר ו-VOD</div>
+    <div>מדיה קיט | מוצרי דיגיטל</div>
+  </header>
+
+  <section class="hero" id="top">
+    <h1><bdi dir="ltr">13+</bdi> <span>הטלוויזיה החדשה שלכם</span></h1>
+    <p>כלי פרסום בצפייה הדיגיטלית של רשת 13: לייב ו-VOD באתר, באפליקציה ובסמארט TV. בחרו חבילה מוכנה או מוצר עצמאי, ואנחנו נתאים את הפריסה לקמפיין.</p>
+    <div class="note"><b>דיגיטל בלבד.</b> כל המוצרים בקיט מוגשים בצפייה דיגיטלית בלבד (לייב ו-VOD באתר, באפליקציה ובאפליקציית סמארט TV), ולא בשידור הטלוויזיה.</div>
+    <span class="pill">מוצרי דיגיטל ו-VOD</span>
+    <nav class="nav">
+      <a href="#packages">חבילות</a>
+      <a href="#break7">ברייק +7</a>
+      <a href="#impact">אימפקט</a>
+      <a href="#fullscreen">FULL SCREEN</a>
+      <a href="#gold">מידרול זהב</a>
+      <a href="#sponsor">חסות על תכנית</a>
+      <a href="#standalone">מוצרים עצמאיים</a>
+      <a href="#contact">יצירת קשר</a>
+    </nav>
+  </section>
+
+  <!-- ===== PACKAGES ===== -->
+  <section id="packages">
+    <div class="sec-head">
+      <h2>חבילות מיוחדות</h2>
+      <span class="sub">לייב דיגיטלי + VOD + כל הפלטפורמות</span>
+      <p class="lede">כלים משולבים שמחברים את הפריים טיים בלייב הדיגיטלי עם המשך חשיפה ב-VOD, לנוכחות רחבה ורציפה.</p>
+    </div>
+    <div class="tiers">
+
+      <article class="tier hl" id="break7">
+        <span class="badge">הנמכר ביותר</span>
+        <span class="lvl">ברייק +7</span>
+        <p class="what">כלי הפריים הנמכר ביותר בחבילות הווידאו הדיגיטלי של רשת 13</p>
+        <div class="stat"><b>כ-600,000</b><span>חשיפות בממוצע | בעונת האח הגדול: קרוב למיליון</span></div>
+        <div class="combo"><span>לייב דיגיטלי + VOD</span><span class="icons"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#FF1B7A" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3" fill="#FF1B7A"/><path d="M6.3 6.3a8 8 0 000 11.4M17.7 6.3a8 8 0 010 11.4"/></svg></span> <span class="ic"><svg viewBox="0 0 24 24" fill="#FFC914"><path d="M7 4.5v15l12-7.5z"/></svg></span></span></div>
+        <ul>
+          <li>הופעה בכל ברייק בלייב הדיגיטלי בפריים טיים, בפרירול ובמידרול</li>
+          <li>למחרת, ב-VOD של אותו פרק: שבוע שלם של פרירול ומידרול</li>
+        </ul>
+      </article>
+
+      <article class="tier" id="impact">
+        <span class="lvl">אימפקט</span>
+        <p class="what">השתלטות על נכסי הדיגיטל למשך 24 שעות</p>
+        <div class="stat"><b>24 שעות השתלטות</b><span>בדרך כלל מחצות עד חצות</span></div>
+        <div class="combo"><span>מובייל + דסקטופ + CTV</span><span class="icons"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#19E6CC" stroke-width="2.2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg></span> <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#8ACDFF" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="1.8"/><path d="M9 20h6M12 16v4"/></svg></span> <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#FF1B7A" stroke-width="2.2" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12.5" rx="2"/><path d="M8 3l4 3 4-3M8 21h8"/></svg></span></span></div>
+        <ul>
+          <li>יוניק ראשון אינסטרים, פעמיים ביום בסמארט</li>
+          <li>יוניק ראשון אאוטסטרים, פעמיים ביום, כולל מעברון מובייל ודסקטופ</li>
+          <li>אינבורד בכל הפלטפורמות</li>
+          <li>ניתן לרכוש לפי פלטפורמה:
+            <div class="opts"><i>מובייל ודסקטופ</i><i>CTV בלבד</i><i>כל הפלטפורמות</i></div>
+          </li>
+        </ul>
+      </article>
+
+      <article class="tier" id="fullscreen">
+        <span class="lvl">FULL SCREEN</span>
+        <p class="what">חבילה משולבת מובייל וסמארט TV, לנוכחות מלאה ומקסימלית</p>
+        <div class="stat"><b>מיליון חשיפות</b></div>
+        <div class="combo"><span>מובייל + סמארט TV</span><span class="icons"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#19E6CC" stroke-width="2.2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg></span> <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#FF1B7A" stroke-width="2.2" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12.5" rx="2"/><path d="M8 3l4 3 4-3M8 21h8"/></svg></span></span></div>
+        <ul>
+          <li>פאוז אד בסמארט: פרסומת סטטית שעולה בלחיצה על פאוז</li>
+          <li>מעברון ראשי ופנימי במסך מלא במובייל, בכל התכניות</li>
+          <li>נמכרת לפי CPM של 50 ₪</li>
+        </ul>
+      </article>
+
+      <article class="tier" id="gold">
+        <span class="lvl">מידרול זהב</span>
+        <p class="what">הופעה בברייק הזהב בלייב הדיגיטלי, עם המשך חשיפה ב-VOD</p>
+        <div class="stat"><b>כ-500,000</b><span>חשיפות</span></div>
+        <div class="combo"><span>לייב דיגיטלי + VOD</span><span class="icons"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#FF1B7A" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3" fill="#FF1B7A"/><path d="M6.3 6.3a8 8 0 000 11.4M17.7 6.3a8 8 0 010 11.4"/></svg></span> <span class="ic"><svg viewBox="0 0 24 24" fill="#FFC914"><path d="M7 4.5v15l12-7.5z"/></svg></span></span></div>
+        <ul>
+          <li>הופעה בברייק הזהב בלייב הדיגיטלי</li>
+          <li>מידרול לאורך כל היום בלייב הדיגיטלי</li>
+          <li>המשך חשיפה של שבוע ב-VOD של אותו פרק</li>
+          <li>מיועד בדרך כלל לקמפיינים ללא סרטון קצר</li>
+        </ul>
+      </article>
+
+      <article class="tier" id="sponsor">
+        <span class="lvl">חסות על תכנית</span>
+        <p class="what">נוכחות קבועה בכל ברייק ב-VOD של התכנית, עד סוף העונה</p>
+        <div class="stat"><b>300,000+</b><span>חשיפות לפרק, מינימום</span></div>
+        <div class="combo"><span>VOD</span><span class="icons"><span class="ic"><svg viewBox="0 0 24 24" fill="#FFC914"><path d="M7 4.5v15l12-7.5z"/></svg></span></span></div>
+        <ul>
+          <li>פרירול ומידרול בכל ברייק ב-VOD של התכנית</li>
+          <li>החסות נשארת עד סוף העונה</li>
+          <li>אפשר לרכוש חסות על עונה שלמה או על חלק ממנה</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===== STANDALONE ===== -->
+  <section id="standalone">
+    <div class="sec-head">
+      <h2>מוצרים עצמאיים</h2>
+      <span class="sub">כלי אחד, מטרה אחת</span>
+      <p class="lede">כלים שאפשר לרכוש בנפרד, לבד או כתוספת לחבילה.</p>
+    </div>
+    <div class="tiers four">
+
+      <article class="tier">
+        <span class="lvl">באנר L</span>
+        <p class="what">באנר בתצורת L, שעולה ב-CTV בלבד</p>
+        <div class="stat"><b>כ-600,000</b><span>חשיפות בשבוע</span></div>
+        <div class="combo"><span>CTV</span><span class="icons"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#FF1B7A" stroke-width="2.2" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12.5" rx="2"/><path d="M8 3l4 3 4-3M8 21h8"/></svg></span></span></div>
+        <ul>
+          <li>עולה ב-CTV בלבד, 9 עד 15 שניות</li>
+          <li>הנחיות טכניות מיוחדות יישלחו בנפרד</li>
+        </ul>
+      </article>
+
+      <article class="tier">
+        <span class="lvl">פאוז אד</span>
+        <p class="what">באנר סטטי שעולה ברגע שהצופה לוחץ על פאוז</p>
+        <div class="stat"><b>כ-500,000</b><span>חשיפות בשבוע</span></div>
+        <div class="combo"><span>סמארט TV</span><span class="icons"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#FF1B7A" stroke-width="2.2" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12.5" rx="2"/><path d="M8 3l4 3 4-3M8 21h8"/></svg></span></span></div>
+        <ul>
+          <li>מוגש בכל הפלטפורמות בסמארט TV</li>
+          <li>לרכישה לפי תקופה:
+            <div class="opts"><i>יום</i><i>3 ימים</i><i>שבוע</i></div>
+          </li>
+        </ul>
+      </article>
+
+      <article class="tier">
+        <span class="lvl">באנדל וידאו</span>
+        <p class="what">קמפיין וידאו בפריסה רחבה בכל נכסי הדיגיטל של רשת 13</p>
+        <div class="stat"><b>4 פלטפורמות</b><span>פרירול ומידרול</span></div>
+        <div class="combo"><span>מובייל + אפליקציה + CTV + דסקטופ</span><span class="icons"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#19E6CC" stroke-width="2.2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg></span> <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#FF1B7A" stroke-width="2.2" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12.5" rx="2"/><path d="M8 3l4 3 4-3M8 21h8"/></svg></span> <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#8ACDFF" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="1.8"/><path d="M9 20h6M12 16v4"/></svg></span></span></div>
+        <ul>
+          <li>אתר מותאם מובייל</li>
+          <li>אפליקציית מובייל</li>
+          <li>סמארט TV</li>
+          <li>אתר בדסקטופ</li>
+        </ul>
+      </article>
+
+      <article class="tier">
+        <span class="lvl">מעברון מובייל</span>
+        <p class="what">מעברון במסך מלא במובייל, בעמוד הראשי ובעמודים הפנימיים</p>
+        <div class="stat"><b>מסך מלא</b><span>מעברון ראשי ופנימי</span></div>
+        <div class="combo"><span>מובייל</span><span class="icons"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#19E6CC" stroke-width="2.2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg></span></span></div>
+        <ul>
+          <li>מעברון ראשי במובייל</li>
+          <li>מעברון פנימי במובייל</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <footer id="contact">
+    <h3>בואו נבנה את הקמפיין הבא שלכם</h3>
+    <p>תוכן ממותג, שיתופי פעולה דיגיטליים ומכירות מדיה | רשת 13</p>
+    <a class="mail" href="mailto:shmulik@reshet.tv">shmulik@reshet.tv</a>
+    <p class="fine">כל המוצרים מוגשים בצפייה דיגיטלית בלבד ולא בשידור הטלוויזיה. נתוני החשיפות הם הערכה ממוצעת ועשויים להשתנות לפי עונה, תכנית ומלאי.</p>
+  </footer>
+</div>
+</body>
+</html>
