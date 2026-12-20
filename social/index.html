@@ -122,6 +122,37 @@
   .car-reels .case{flex:0 0 min(270px,70vw);max-width:none;scroll-snap-align:center}
   .car-reels .car-btn{top:44%}
   @media (max-width:900px){.car-btn.prev{right:4px}.car-btn.next{left:4px}}
+
+  /* assets */
+  #assets .badge{width:62px;height:62px;flex:none;border-radius:18px;display:grid;place-items:center;text-align:center;font-weight:900;font-size:13px;line-height:1.05;box-shadow:0 8px 22px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.18)}
+  #assets .badge.big{width:76px;height:76px;font-size:15px;border-radius:22px}
+  #assets .badge.sm{width:48px;height:48px;font-size:11px;border-radius:14px}
+  #assets .pi{display:inline-grid;place-items:center;width:22px;height:22px;color:var(--sky);flex:none}
+  #assets .pi svg{width:18px;height:18px}
+  #assets .grid2{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  #assets .c2{background:linear-gradient(180deg,rgba(43,55,151,.85),rgba(18,26,116,.92));border:1px solid var(--stroke);border-radius:22px;padding:24px 18px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+  #assets .c2 .nm{margin-top:12px;font-weight:900;font-size:18px}
+  #assets .c2 .num{margin-top:8px;font-size:36px;font-weight:900;color:var(--teal);line-height:1}
+  #assets .c2 .lbl{font-size:13px;color:#C9D8F5}
+  #assets .chips{display:flex;gap:8px;margin-top:14px}
+  #assets .chips span{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid var(--stroke);background:rgba(255,255,255,.06)}
+  #assets .chips svg{width:14px;height:14px;color:var(--sky)}
+  #assets /* option 3 */
+.hero3{border-radius:26px;padding:38px 24px 32px;margin-bottom:22px;text-align:center;background:radial-gradient(120% 140% at 50% 0%,rgba(255,27,122,.35),transparent 60%),linear-gradient(180deg,rgba(43,55,151,.9),rgba(18,26,116,.95));border:1px solid var(--stroke);margin-bottom:18px}
+  #assets .hero3 .k{font-size:14px;color:var(--sky);font-weight:700}
+  #assets .hero3 .big{font-size:clamp(54px,10vw,96px);font-weight:900;line-height:1;margin:6px 0;background:linear-gradient(90deg,var(--teal),#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  #assets .hero3 .row{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin-top:12px}
+  #assets .hero3 .row div{font-size:14px;color:#C9D8F5}
+  #assets .hero3 .row b{display:block;font-size:22px;color:#fff}
+  #assets .pis{display:flex;gap:2px}
+  #assets .note{text-align:center;color:#8FA3D1;font-size:12px;margin-top:14px}
+  @media(max-width:760px){#assets .grid2{grid-template-columns:1fr 1fr;gap:12px}#assets .c2{padding:18px 10px 16px}#assets .c2 .num{font-size:28px}#assets .chips{flex-direction:column;gap:6px}}
+  #assets .hero3{margin-bottom:22px}
+  #assets .sec-head h2 span{color:var(--teal)}
+  #assets .grid2{display:flex;flex-wrap:wrap;justify-content:center}
+  #assets .c2{flex:0 1 calc((100% - 36px)/3)}
+  #assets .srcnote{text-align:center;color:#8FA3D1;font-size:12px;margin-top:14px}
+  @media(max-width:760px){#assets .c2{flex-basis:calc((100% - 12px)/2)}}
 </style>
 </head>
 <body>
@@ -135,11 +166,18 @@
     <div>מדיה קיט | מהלכי שיתוף פעולה</div>
   </header>
 
-  <section class="hero" id="top" style="padding-top:36px">
+  <section id="assets" style="padding-top:36px"><div class="sec-head"><h2>עוצמת הנכסים <span>הדיגיטליים</span></h2><span class="sub">עמודי הסושיאל של רשת 13</span></div>
+<div class="hero3"><div class="k">סך הצפיות בכל עמודי רשת 13, ב-30 הימים האחרונים</div><div class="big">127M</div>
+<div class="row"><div><b>96.7M</b>צפיות באינסטגרם</div><div><b>30.1M</b>צפיות בפייסבוק</div><div><b>2.8M</b>עוקבים</div></div></div>
+<div class="grid2"><div class="c2"><span class="badge big" style="background:linear-gradient(135deg,#FF1B7A,#2B3797)">13</span><div class="nm">רשת 13</div><div class="num">1.37M</div><div class="lbl">עוקבים</div><div class="chips"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg> 365.4K</span><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 00-4 4v2H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg> 1M</span></div></div><div class="c2"><span class="badge big" style="background:linear-gradient(135deg,#FFC914,#E8590C)">האח<br>הגדול</span><div class="nm">האח הגדול</div><div class="num">892K</div><div class="lbl">עוקבים</div><div class="chips"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg> 483.8K</span><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 00-4 4v2H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg> 408.5K</span></div></div><div class="c2"><span class="badge big" style="background:linear-gradient(135deg,#2F9E44,#0B5D3B)">הישרדות</span><div class="nm">הישרדות</div><div class="num">345K</div><div class="lbl">עוקבים</div><div class="chips"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg> 149.7K</span><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 00-4 4v2H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg> 195.4K</span></div></div><div class="c2"><span class="badge big" style="background:linear-gradient(135deg,#F76707,#C92A2A)">משחקי<br>השף</span><div class="nm">משחקי השף</div><div class="num">180K</div><div class="lbl">עוקבים</div><div class="chips"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg> 47.8K</span><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 00-4 4v2H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg> 131.7K</span></div></div><div class="c2"><span class="badge big" style="background:linear-gradient(135deg,#F06595,#862E9C)">אהבה<br>חדשה</span><div class="nm">אהבה חדשה</div><div class="num">49K</div><div class="lbl">עוקבים</div><div class="chips"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg> 37K</span><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 00-4 4v2H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg> 12.1K</span></div></div></div>
+<p class="srcnote">הנתונים נכונים ל-30 הימים שבין 20 בנובמבר ל-19 בדצמבר 2026 (מקור: <bdi>Meta Business Suite</bdi>)</p></section>
+
+  <section class="hero" id="top" style="padding-top:56px">
     <h1>שלוש דרכים <span>להתחיל</span></h1>
     <p>מהלכי שיתוף פעולה ממותגים בתוך התכנים הכי נצפים בישראל: במסך, בסטרימינג ובסושיאל. בחרו את רמת הנוכחות, ואנחנו נבנה את הפיצוח.</p>
     <span class="pill">מהלכי שיתוף פעולה</span>
     <nav class="nav">
+      <a href="#assets">עוצמת הנכסים</a>
       <a href="#tiers">המסלולים</a>
       <a href="#basis">מהלך בסיס</a>
       <a href="#extended">מהלך מורחב</a>
