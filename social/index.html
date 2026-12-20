@@ -187,6 +187,18 @@
   @media(max-width:620px){#assets .why{gap:8px}#assets .why .w{padding:10px;gap:8px}#assets .why .wi{width:28px;height:28px}#assets .why b{font-size:13.5px}#assets .why span{font-size:11.5px}#assets .grid2{gap:8px}#assets .c2{flex-basis:100%!important;min-width:0;display:grid!important;grid-template-columns:50px 1fr auto;grid-template-areas:"b nm num" "b aud lbl" "b chips per";column-gap:12px;row-gap:2px;align-items:center;text-align:right!important;padding:12px 14px!important}#assets .c2 .badge{grid-area:b;width:50px!important;height:50px!important;border-radius:14px}#assets .c2 .nm{grid-area:nm;margin:0!important;font-size:15.5px}#assets .c2 .aud{grid-area:aud;min-height:0;margin:0;font-size:11.5px}#assets .c2 .num{grid-area:num;margin:0!important;font-size:24px!important;text-align:left}#assets .c2 .lbl{grid-area:lbl;text-align:left;font-size:11px}#assets .c2 .per{grid-area:per;text-align:left;margin:0;font-size:10.5px}#assets .c2 .chips{grid-area:chips;flex-direction:row!important;margin:4px 0 0!important;gap:5px;justify-content:flex-start}#assets .c2 .chips span{font-size:11px;padding:3px 7px}}
   #assets .srcnote{text-align:center;color:#8FA3D1;font-size:12px;margin-top:14px}
   @media(max-width:760px){#assets .c2{flex-basis:calc((100% - 12px)/2)}}
+
+  /* mobile swipe rows */
+  .mdots{display:none}
+  @media (max-width:620px){
+    .gallery.three,.tiers{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:4px 4px 12px;margin:0 -16px;padding-inline:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .gallery.three::-webkit-scrollbar,.tiers::-webkit-scrollbar{display:none}
+    .gallery.three .case{flex:0 0 72vw;max-width:none;scroll-snap-align:center}
+    .tiers .tier{flex:0 0 82vw;scroll-snap-align:center}
+    .mdots{display:flex;justify-content:center;gap:7px;margin-top:6px}
+    .mdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3);transition:.2s}
+    .mdots i.on{background:var(--teal);width:20px;border-radius:99px}
+  }
 </style>
 </head>
 <body>
@@ -516,5 +528,6 @@ function watch(target,list,dur){if(!target||!list.length)return;var io=new Inter
 watch(sec.querySelector(".mega"),hero,2000);
 watch(sec.querySelector(".grid2"),cards,2000);
 })();</script>
+<script>(function(){document.querySelectorAll('.gallery.three,.tiers').forEach(function(t){var cs=[].slice.call(t.children);if(cs.length<2)return;var d=document.createElement('div');d.className='mdots';cs.forEach(function(){d.appendChild(document.createElement('i'));});t.after(d);function u(){var c=t.getBoundingClientRect(),m=c.left+c.width/2,b=0,bd=1e9;cs.forEach(function(e,i){var r=e.getBoundingClientRect(),x=Math.abs(r.left+r.width/2-m);if(x<bd){bd=x;b=i;}});[].forEach.call(d.children,function(e,i){e.classList.toggle('on',i===b);});}t.addEventListener('scroll',function(){requestAnimationFrame(u);},{passive:true});u();});})();</script>
 </body>
 </html>
