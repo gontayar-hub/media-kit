@@ -2,6 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<link rel="icon" type="image/png" href="../assets/logo13.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>מדיה קיט | מהלכי שיתוף פעולה | רשת 13</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -199,16 +200,21 @@
     .mdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3);transition:.2s}
     .mdots i.on{background:var(--teal);width:20px;border-radius:99px}
   }
+
+  .brand13{display:flex;align-items:center}
+  .logo-top{height:30px;width:auto;display:block}
+  .logo-foot{height:56px;width:auto;display:block;margin:0 auto 14px}
+  .mknav .home img{height:20px;width:auto;vertical-align:-4px;margin-inline-start:8px}
 </style>
 </head>
 <body>
 <style>.mknav{position:sticky;top:0;z-index:50;background:rgba(11,17,80,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.14);font-family:Heebo,system-ui,sans-serif}.mknav .in{max-width:1180px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:10px}.mknav a{color:#fff;text-decoration:none;font-weight:700;font-size:14px}.mknav .home{color:#8ACDFF}.mknav .sw{display:flex;gap:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px}.mknav .sw a{padding:6px 14px;border-radius:999px}.mknav .sw a.on{background:#FF1B7A}@media(max-width:520px){.mknav .in{padding:8px 12px}.mknav a{font-size:13px}.mknav .sw a{padding:6px 10px}}</style>
-<nav class="mknav"><div class="in"><a class="home" href="../index.html">→ מסך הבית</a><div class="sw"><a href="../social/index.html" class="on">סושיאל</a><a href="../digital/index.html">דיגיטל ו-VOD</a></div></div></nav>
+<nav class="mknav"><div class="in"><a class="home" href="../index.html">→ מסך הבית<img src="../assets/logo13.png" alt=""></a><div class="sw"><a href="../social/index.html" class="on">סושיאל</a><a href="../digital/index.html">דיגיטל ו-VOD</a></div></div></nav>
 <div class="bg" aria-hidden="true"></div>
 
 <div class="wrap">
   <header class="top">
-    <div><b>רשת 13</b><span class="dot"></span>דיגיטל, סושיאל וסטרימינג</div>
+    <div class="brand13"><img class="logo-top" src="../assets/logo13.png" alt="רשת 13" width="28" height="30"><span class="dot"></span>דיגיטל, סושיאל וסטרימינג</div>
     <div>מדיה קיט | מהלכי שיתוף פעולה</div>
   </header>
 
@@ -468,6 +474,7 @@
   </section>
 
   <footer id="contact">
+    <img class="logo-foot" src="../assets/logo13.png" alt="רשת 13" loading="lazy">
     <h3>בואו נבנה את המהלך הבא שלכם</h3>
     <p>תוכן ממותג, שיתופי פעולה דיגיטליים ומכירות מדיה | רשת 13</p>
     <a class="mail" href="mailto:gont@reshet.tv">gont@reshet.tv</a>
