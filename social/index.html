@@ -507,8 +507,8 @@ items.forEach(function(it){it.el.textContent=fmt(it,0,false);});
 function run(list,dur){var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;list.forEach(function(it){it.el.textContent=k<1?fmt(it,it.to*e,false):fmt(it,it.to,true);});if(k<1)requestAnimationFrame(f);})(t0);}
 var hero=items.filter(function(it){return it.el.closest('.mega');}), cards=items.filter(function(it){return !it.el.closest('.mega');});
 function watch(target,list,dur){if(!target||!list.length)return;var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();run(list,dur);}},{threshold:.15});io.observe(target);}
-watch(sec.querySelector(".mega"),hero,2500);
-watch(sec.querySelector(".grid2"),cards,2500);
+watch(sec.querySelector(".mega"),hero,2000);
+watch(sec.querySelector(".grid2"),cards,2000);
 })();</script>
 </body>
 </html>
