@@ -114,10 +114,13 @@
   .cs{flex:0 0 min(300px,72vw);scroll-snap-align:center;border-radius:22px;background:rgba(255,255,255,.08);border:1px solid var(--stroke);padding:8px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
   .cs img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;background:#000}
   .car-btn{position:absolute;top:50%;transform:translateY(-60%);width:48px;height:48px;border-radius:50%;border:0;background:var(--pink);color:#fff;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 10px 30px rgba(255,27,122,.5);z-index:2}
+  .car-btn{direction:ltr;unicode-bidi:isolate}
   .car-btn.prev{right:-18px}.car-btn.next{left:-18px}
   .car-dots{display:flex;justify-content:center;gap:8px;margin-top:4px}
   .car-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);transition:.2s}
   .car-dots i.on{background:var(--teal);width:22px;border-radius:99px}
+  .car-reels .case{flex:0 0 min(270px,70vw);max-width:none;scroll-snap-align:center}
+  .car-reels .car-btn{top:44%}
   @media (max-width:900px){.car-btn.prev{right:4px}.car-btn.next{left:4px}}
 </style>
 </head>
@@ -329,8 +332,9 @@
       <span class="sub">דוגמאות מהשטח</span>
       <p class="lede">ריל ממותג בשפה של הפלטפורמה: קצר, טבעי לפיד, ומופץ בעמודי הסושיאל של רשת 13.</p>
     </div>
-    <div class="gallery five">
-      <div class="case">
+    <div class="car car-reels">
+      <button class="car-btn prev" aria-label="הקודם">›</button>
+      <div class="car-track"><div class="case">
         <span class="brand">כלמוביל</span>
         <div class="frame">
           <video playsinline preload="none" data-poster="media/m-8a0500af7f.jpg" src="media/m-2ae1ba52a6.mp4"></video>
@@ -370,6 +374,9 @@
         </div>
           <div class="dlwrap"><a class="dl" href="#" title="הורדת הסרטון"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>הורדת הסרטון</a></div>
       </div>
+      </div>
+      <button class="car-btn next" aria-label="הבא">‹</button>
+      <div class="car-dots"></div>
     </div>
   </section>
 
@@ -384,9 +391,9 @@
     </div>
     <div class="car">
       <button class="car-btn prev" aria-label="הקודם">›</button>
-      <div class="car-track" id="carTrack"><div class="cs"><img src="media/m-97c63faf09.jpg" alt="שקף 1" loading="lazy"></div><div class="cs"><img src="media/m-d952361bb6.jpg" alt="שקף 2" loading="lazy"></div><div class="cs"><img src="media/m-db7d8ad16d.jpg" alt="שקף 3" loading="lazy"></div><div class="cs"><img src="media/m-9de29cf770.jpg" alt="שקף 4" loading="lazy"></div><div class="cs"><img src="media/m-0cb9ea4c6a.jpg" alt="שקף 5" loading="lazy"></div><div class="cs"><img src="media/m-2e3d44b24b.jpg" alt="שקף 6" loading="lazy"></div></div>
+      <div class="car-track"><div class="cs"><img src="media/m-97c63faf09.jpg" alt="שקף 1" loading="lazy"></div><div class="cs"><img src="media/m-d952361bb6.jpg" alt="שקף 2" loading="lazy"></div><div class="cs"><img src="media/m-db7d8ad16d.jpg" alt="שקף 3" loading="lazy"></div><div class="cs"><img src="media/m-9de29cf770.jpg" alt="שקף 4" loading="lazy"></div><div class="cs"><img src="media/m-0cb9ea4c6a.jpg" alt="שקף 5" loading="lazy"></div><div class="cs"><img src="media/m-2e3d44b24b.jpg" alt="שקף 6" loading="lazy"></div></div>
       <button class="car-btn next" aria-label="הבא">‹</button>
-      <div class="car-dots" id="carDots"></div>
+      <div class="car-dots"></div>
     </div>
   </section>
 
@@ -425,17 +432,17 @@
     });
   });
 
-  (function(){
-    const t=document.getElementById('carTrack'); if(!t) return;
-    const cs=[...t.children], d=document.getElementById('carDots');
+  document.querySelectorAll('.car').forEach(function(car){
+    const t=car.querySelector('.car-track'); if(!t) return;
+    const cs=[...t.children], d=car.querySelector('.car-dots');
     cs.forEach(()=>d.appendChild(document.createElement('i')));
     const step=()=>cs[0].getBoundingClientRect().width+18;
     const upd=()=>{const c=t.getBoundingClientRect(),m=c.left+c.width/2;let b=0,bd=1e9;cs.forEach((e,i)=>{const r=e.getBoundingClientRect(),x=Math.abs(r.left+r.width/2-m);if(x<bd){bd=x;b=i;}});[...d.children].forEach((e,i)=>e.classList.toggle('on',i===b));};
     t.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
-    document.querySelector('.car-btn.next').onclick=()=>t.scrollBy({left:-step(),behavior:'smooth'});
-    document.querySelector('.car-btn.prev').onclick=()=>t.scrollBy({left:step(),behavior:'smooth'});
+    car.querySelector('.car-btn.next').onclick=()=>t.scrollBy({left:-step(),behavior:'smooth'});
+    car.querySelector('.car-btn.prev').onclick=()=>t.scrollBy({left:step(),behavior:'smooth'});
     upd();
-  })();
+  });
 </script>
 <script>(function(){var v=[].slice.call(document.querySelectorAll('video[data-poster]'));function set(x){if(x.dataset.poster){x.poster=x.dataset.poster;x.removeAttribute('data-poster');}}if(!('IntersectionObserver' in window)){v.forEach(set);return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){set(e.target);io.unobserve(e.target);}});},{rootMargin:'400px'});v.forEach(function(x){io.observe(x);});})();</script>
 </body>
